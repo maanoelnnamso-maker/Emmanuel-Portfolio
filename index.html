@@ -153,25 +153,25 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
   flex-shrink: 0;
 }
 
-/* Aggregate */
+/* Aggregate (3-column commercial outcome strip) */
 .aggregate {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-bottom: 1px solid var(--rule);
 }
 
 .agg-item {
-  padding: 28px 0;
+  padding: 28px 24px;
   border-right: 1px solid var(--rule);
   opacity: 0;
   animation: fadeUp 0.5s ease forwards;
 }
 
-.agg-item:last-child { border-right: none; }
+.agg-item:first-child { padding-left: 0; }
+.agg-item:last-child { border-right: none; padding-right: 0; }
 .agg-item:nth-child(1) { animation-delay: 0.1s; }
 .agg-item:nth-child(2) { animation-delay: 0.2s; }
 .agg-item:nth-child(3) { animation-delay: 0.3s; }
-.agg-item:nth-child(4) { animation-delay: 0.4s; }
 
 .agg-num {
   font-family: var(--f-display);
@@ -369,6 +369,13 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
   flex: 1;
 }
 
+.rev-inline {
+  font-weight: 500;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 1px;
+}
+
 @keyframes borderGlow {
   0% { box-shadow: 0 0 6px rgba(232, 58, 46, 0.4), inset 0 0 6px rgba(232, 58, 46, 0.2); }
   50% { box-shadow: 0 0 22px rgba(232, 58, 46, 0.85), inset 0 0 12px rgba(232, 58, 46, 0.4); }
@@ -400,7 +407,7 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
 
 .case-stat-label {
   font-size: 0.65rem;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255,255,255,0.65);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-weight: 500;
@@ -441,7 +448,7 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
 /* Client grid */
 .client-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 2px;
   margin-bottom: 20px;
 }
@@ -492,8 +499,8 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
 
 .tile-scope {
   font-size: 0.73rem;
-  color: var(--ink-3);
-  line-height: 1.5;
+  color: var(--ink-2);
+  line-height: 1.55;
 }
 
 .tile-result {
@@ -633,10 +640,9 @@ footer {
   .wrap { padding: 0 20px; }
   .header-inner { flex-direction: column; align-items: flex-start; }
   .header-right { text-align: left; }
-  .aggregate { grid-template-columns: 1fr 1fr; }
-  .agg-item:nth-child(2) { border-right: none; }
-  .agg-item:nth-child(3) { border-top: 1px solid var(--rule); }
-  .agg-item:nth-child(4) { border-top: 1px solid var(--rule); border-right: none; }
+  .aggregate { grid-template-columns: 1fr; }
+  .agg-item { padding: 20px 0; border-right: none; border-bottom: 1px solid var(--rule); }
+  .agg-item:last-child { border-bottom: none; }
   .case-top { grid-template-columns: 1fr; }
   .case-identity { border-right: none; border-bottom: 1px solid var(--rule); padding-bottom: 28px; }
   .thumbnails-group { position: static; margin-top: 14px; }
@@ -684,35 +690,31 @@ footer {
     </div>
   </header>
 
-  <!-- Top Aggregate Header with Slow Cinematic Meetings-Only Cycling -->
+  <!-- Top Aggregate Strip: Pipeline & Meetings Outcomes -->
   <div class="aggregate">
+    <div class="agg-item">
+      <div class="agg-num" id="rev-num">$400K<sup>+</sup></div>
+      <div class="agg-label" id="rev-label">Estimated pipeline<br>Lumion</div>
+    </div>
     <div class="agg-item">
       <div class="agg-num" id="agg-num-1">251<sup>+</sup></div>
       <div class="agg-label" id="agg-label-1">Meetings booked<br>IDPR (7 months)</div>
     </div>
     <div class="agg-item">
-      <div class="agg-num">3M<sup>+</sup></div>
-      <div class="agg-label">Emails sent<br>across clients</div>
-    </div>
-    <div class="agg-item">
       <div class="agg-num">8<sup>+</sup></div>
-      <div class="agg-label">Verticals<br>covered</div>
-    </div>
-    <div class="agg-item">
-      <div class="agg-num">10<sup>+</sup></div>
-      <div class="agg-label">Active clients<br>managed</div>
+      <div class="agg-label">Verticals<br>solved</div>
     </div>
   </div>
 
   <div class="section-head">
     <span class="section-num">01</span>
-    <span class="section-title">FEATURED ENGAGEMENTS</span>
+    <span class="section-title">FEATURED CASE STUDIES</span>
     <div class="section-rule"></div>
   </div>
 
   <div class="cases">
 
-    <!-- Interdependence (IDPR) with Both Images & Auto-Rotating Stat Box -->
+    <!-- Case 01: Interdependence (IDPR) -->
     <div class="case" data-brand="interdependence" style="--brand-rgb:232,58,46">
       <div class="case-top">
         <div class="case-identity">
@@ -734,10 +736,9 @@ footer {
         </div>
         <div class="case-desc-wrap">
           <div class="case-desc">
-            Designed technical outbound data infrastructure and managed client acquisition pipelines. Generated over $1.5M in pipeline value by booking 251 qualified meetings over a 7-month period—including 78 meetings in October 2026—for Interdependence PR.
+            PR buyers ignore generic agency pitches unless proof of media outcomes leads the conversation. Built an outbound data and messaging engine targeting US CMOs, Brand Leads, and Founders—generating <span class="rev-inline">$1.5M+ in estimated pipeline</span> and 251 qualified meetings in 7 months (78 in October 2026 alone).
           </div>
         </div>
-        <!-- Auto-Rotating Stat Box between 7 Months and October -->
         <div class="case-stat glowing-stat" style="background:#e83a2e;">
           <div class="case-stat-num" id="idpr-stat-num">251</div>
           <div class="case-stat-label" id="idpr-stat-label">Meetings<br>booked<br>in 7 months</div>
@@ -745,21 +746,21 @@ footer {
       </div>
       <div class="case-bottom">
         <div class="case-detail">
-          <div class="case-detail-label">ICP</div>
-          <div class="case-detail-val">CMOs, Brand Leads, Founders — large TAM, broad US targeting</div>
+          <div class="case-detail-label">The bottleneck solved</div>
+          <div class="case-detail-val">Breaking through a credential-heavy PR market without sacrificing volume or reply quality</div>
         </div>
         <div class="case-detail">
-          <div class="case-detail-label">What I ran</div>
-          <div class="case-detail-val">List building, cold email copywriting, sequence strategy, client comms</div>
+          <div class="case-detail-label">What I built</div>
+          <div class="case-detail-val">Segmented US TAM lists, outcome-led cold email sequences, and multi-campaign orchestration</div>
         </div>
         <div class="case-detail">
-          <div class="case-detail-label">Key approach</div>
-          <div class="case-detail-val">Outcome-led copy in a credential-heavy market. Volume + precision, not one or the other.</div>
+          <div class="case-detail-label">Commercial impact</div>
+          <div class="case-detail-val">$1.5M+ estimated pipeline · 251 meetings in 7 months · 78 peak meetings in Oct 2026</div>
         </div>
       </div>
     </div>
 
-    <!-- Lumion -->
+    <!-- Case 02: Lumion -->
     <div class="case" data-brand="lumion" style="--brand-rgb:0,201,167">
       <div class="case-top">
         <div class="case-identity">
@@ -776,7 +777,7 @@ footer {
         </div>
         <div class="case-desc-wrap">
           <div class="case-desc">
-            Trade school owners move fast when the math is clear and ignore anything that sounds like enterprise software. Built the full outbound system from scratch — scraped state regulatory directories for clean lists, wrote vertical-specific copy for seven school types, and used Clay to personalize every email to the specific school.
+            Trade school operators tune out enterprise SaaS jargon and only engage when enrollment math is clear. Scraped state regulatory directories to source clean operator lists across seven school verticals, enriched records in Clay, and wrote seat-focused outreach—generating <span class="rev-inline">$400K+ in estimated pipeline</span> and 105 meetings in 7 months.
           </div>
         </div>
         <div class="case-stat" style="background:#009e85">
@@ -786,21 +787,21 @@ footer {
       </div>
       <div class="case-bottom">
         <div class="case-detail">
-          <div class="case-detail-label">ICP</div>
-          <div class="case-detail-val">Trade school owners &amp; operators — CDL, cosmetology, healthcare, welding, coding</div>
+          <div class="case-detail-label">The bottleneck solved</div>
+          <div class="case-detail-val">Trade school owners ignoring generic SaaS outreach and fragmented directory data</div>
         </div>
         <div class="case-detail">
-          <div class="case-detail-label">What I ran</div>
-          <div class="case-detail-val">Regulatory list sourcing, Clay enrichment, vertical copywriting, full campaign setup</div>
+          <div class="case-detail-label">What I built</div>
+          <div class="case-detail-val">State regulatory directory scrapers, Clay school-level personalization, and 7 vertical sequences</div>
         </div>
         <div class="case-detail">
-          <div class="case-detail-label">Key approach</div>
-          <div class="case-detail-val">Seven vertical-specific sequences. Pain-first copy that spoke to seats, not software.</div>
+          <div class="case-detail-label">Commercial impact</div>
+          <div class="case-detail-val">$400K+ estimated pipeline · 105 qualified demos across CDL, cosmetology, healthcare &amp; trades</div>
         </div>
       </div>
     </div>
 
-    <!-- ProductEvo -->
+    <!-- Case 03: ProductEvo -->
     <div class="case" data-brand="productevo" style="--brand-rgb:37,99,235">
       <div class="case-top">
         <div class="case-identity">
@@ -817,7 +818,7 @@ footer {
         </div>
         <div class="case-desc-wrap">
           <div class="case-desc">
-            ProductEvo acts as an in-house manufacturing team for companies that need the capability without building it internally. Reached founders and owners who had outgrown their current setup but weren't ready to hire. Built lists filtered by company size and stage, and wrote copy that positioned ProductEvo as a team member you don't have to recruit — not another vendor.
+            Growing manufacturers often outgrow their current production setup before they can afford a full-time engineering team. Filtered prospect lists by company size and growth stage, positioning ProductEvo as an embedded in-house team rather than an outside vendor—booking 26 qualified founder meetings in 60 days.
           </div>
         </div>
         <div class="case-stat" style="background:#1d4ed8">
@@ -827,16 +828,16 @@ footer {
       </div>
       <div class="case-bottom">
         <div class="case-detail">
-          <div class="case-detail-label">ICP</div>
-          <div class="case-detail-val">Founders &amp; owners at manufacturing companies needing fractional production capacity</div>
+          <div class="case-detail-label">The bottleneck solved</div>
+          <div class="case-detail-val">Founders resisting outside manufacturing vendors due to hiring overhead and trust friction</div>
         </div>
         <div class="case-detail">
-          <div class="case-detail-label">What I ran</div>
-          <div class="case-detail-val">List building, cold email, copywriting, client communication</div>
+          <div class="case-detail-label">What I built</div>
+          <div class="case-detail-val">Growth-stage account filtering and fractional in-house team positioning sequences</div>
         </div>
         <div class="case-detail">
-          <div class="case-detail-label">Key approach</div>
-          <div class="case-detail-val">Positioned as a team member, not a vendor. Filtered for companies at the right growth stage.</div>
+          <div class="case-detail-label">Commercial impact</div>
+          <div class="case-detail-val">26 qualified founder &amp; owner meetings booked within the first 60 days</div>
         </div>
       </div>
     </div>
@@ -845,7 +846,7 @@ footer {
 
   <div class="section-head">
     <span class="section-num">02</span>
-    <span class="section-title">ALL CLIENTS</span>
+    <span class="section-title">MORE CLIENT WINS</span>
     <div class="section-rule"></div>
   </div>
 
@@ -853,43 +854,43 @@ footer {
     <div class="client-tile" style="border-top:3px solid #e83a2e;background:linear-gradient(160deg,rgba(232,58,46,0.04) 0%,#fff 60%)">
       <div class="tile-name" style="color:#e83a2e">INTERDEPENDENCE</div>
       <div class="tile-vertical">Public Relations</div>
-      <div class="tile-scope">Cold email · List building · Copywriting · Client comms</div>
-      <div class="tile-result" style="color:#e83a2e">251 meetings · 7 months</div>
+      <div class="tile-scope">Solved high-volume US CMO &amp; founder acquisition with outcome-led PR sequences.</div>
+      <div class="tile-result" style="color:#e83a2e">$1.5M+ est. pipeline · 251 meetings</div>
       <a class="tile-domain" href="https://interdependence.com" target="_blank" style="color:#e83a2e;border-color:rgba(232,58,46,0.3)">interdependence.com ↗</a>
     </div>
     <div class="client-tile" style="border-top:3px solid #00c9a7;background:linear-gradient(160deg,rgba(0,201,167,0.05) 0%,#fff 60%)">
       <div class="tile-name" style="color:#009e85">LUMION</div>
       <div class="tile-vertical">SaaS · Trade Schools</div>
-      <div class="tile-scope">Cold email · Clay enrichment · Vertical copy · List building</div>
-      <div class="tile-result" style="color:#009e85">105 meetings · 7 months</div>
+      <div class="tile-scope">Solved directory data gaps across 7 vocational school verticals with Clay enrichment.</div>
+      <div class="tile-result" style="color:#009e85">$400K+ est. pipeline · 105 meetings</div>
       <a class="tile-domain" href="https://lumion.ai" target="_blank" style="color:#009e85;border-color:rgba(0,201,167,0.3)">lumion.ai ↗</a>
     </div>
     <div class="client-tile" style="border-top:3px solid #1e3a5f;background:linear-gradient(160deg,rgba(30,58,95,0.04) 0%,#fff 60%)">
       <div class="tile-name" style="color:#1e3a5f">PRO Q</div>
       <div class="tile-vertical">Growth Advisory</div>
-      <div class="tile-scope">Cold email · List building · Copywriting · Client comms</div>
+      <div class="tile-scope">Built targeted B2B advisory outbound lists and founder-direct messaging from scratch.</div>
       <div class="tile-result" style="color:#1e3a5f">38 meetings · 60 days</div>
       <a class="tile-domain" href="https://proqsystems.com" target="_blank" style="color:#1e3a5f;border-color:rgba(30,58,95,0.3)">proqsystems.com ↗</a>
     </div>
     <div class="client-tile" style="border-top:3px solid #2563eb;background:linear-gradient(160deg,rgba(37,99,235,0.04) 0%,#fff 60%)">
       <div class="tile-name" style="color:#2563eb">PRODUCT EVO</div>
       <div class="tile-vertical">Manufacturing · Fractional</div>
-      <div class="tile-scope">Cold email · List building · Copywriting · Client comms</div>
+      <div class="tile-scope">Solved vendor resistance by framing fractional engineering as an embedded team.</div>
       <div class="tile-result" style="color:#2563eb">26 meetings · 60 days</div>
       <a class="tile-domain" href="https://productevo.io" target="_blank" style="color:#2563eb;border-color:rgba(37,99,235,0.3)">productevo.io ↗</a>
     </div>
     <div class="client-tile" style="border-top:3px solid #f97316;background:linear-gradient(160deg,rgba(249,115,22,0.04) 0%,#fff 60%)">
       <div class="tile-name" style="color:#c2600e">MOBILE DUMPS</div>
       <div class="tile-vertical">Debris Hauling · Franchise</div>
-      <div class="tile-scope">6 locations · Separate campaigns per market · Cold email</div>
-      <div class="tile-result" style="color:#c2600e">Richmond · Sarasota · Tulsa · Akron · Bakersfield · Green Bay</div>
+      <div class="tile-scope">Solved multi-market franchise outreach with geo-localized contractor &amp; property lists.</div>
+      <div class="tile-result" style="color:#c2600e">6 regional markets launched</div>
       <a class="tile-domain" href="https://mobiledumps.com" target="_blank" style="color:#c2600e;border-color:rgba(249,115,22,0.3)">mobiledumps.com ↗</a>
     </div>
     <div class="client-tile" style="border-top:3px solid #334155;background:linear-gradient(160deg,rgba(51,65,85,0.04) 0%,#fff 60%)">
       <div class="tile-name" style="color:#334155">RMC</div>
       <div class="tile-vertical">Reputation Management</div>
-      <div class="tile-scope">Cold email · List building · Copywriting · Client comms</div>
-      <div class="tile-result" style="color:#334155">Mid-market business owners</div>
+      <div class="tile-scope">Targeted mid-market business owners exposed to online review and brand-risk triggers.</div>
+      <div class="tile-result" style="color:#334155">Mid-market owner pipeline</div>
       <a class="tile-domain" href="https://rmc.com" target="_blank" style="color:#334155;border-color:rgba(51,65,85,0.3)">rmc.com ↗</a>
     </div>
 
@@ -897,13 +898,13 @@ footer {
     <div class="client-tile extra-client-tile" style="border-top:3px solid #d4522a;background:linear-gradient(160deg,rgba(212,82,42,0.05) 0%,#fff 60%)">
       <div class="tile-name" style="color:#d4522a">TRUCK FALL PREVENTION</div>
       <div class="tile-vertical">Industrial Safety · Commercial</div>
-      <div class="tile-scope">Cold email · List building · Copywriting · Client comms</div>
+      <div class="tile-scope">Solved safety compliance outreach to fleet and warehouse leaders in a niche industrial TAM.</div>
       <a class="tile-domain" href="https://www.truckfallprevention.com" target="_blank" style="color:#d4522a;border-color:rgba(212,82,42,0.3)">truckfallprevention.com ↗</a>
     </div>
     <div class="client-tile extra-client-tile" style="border-top:3px solid #1a3a2e;background:linear-gradient(160deg,rgba(26,58,46,0.05) 0%,#fff 60%)">
       <div class="tile-name" style="color:#1a3a2e">INO-TEK</div>
-      <div class="tile-vertical">B2B Solutions</div>
-      <div class="tile-scope">Cold email · List building · Copywriting · Client comms</div>
+      <div class="tile-vertical">B2B Industrial Solutions</div>
+      <div class="tile-scope">Built account-specific technical prospecting lists and direct decision-maker sequences.</div>
       <a class="tile-domain" href="https://ino-tek.com" target="_blank" style="color:#1a3a2e;border-color:rgba(26,58,46,0.3)">ino-tek.com ↗</a>
     </div>
   </div>
@@ -938,6 +939,29 @@ footer {
 </div>
 
 <script>
+  // Estimated pipeline rotation: Lumion ($400K+) first, then IDPR ($1.5M+)
+  const revStates = [
+    { num: '$400K<sup>+</sup>', label: 'Estimated pipeline<br>Lumion' },
+    { num: '$1.5M<sup>+</sup>', label: 'Estimated pipeline<br>IDPR' }
+  ];
+  let revIndex = 0;
+
+  setInterval(() => {
+    revIndex = (revIndex + 1) % revStates.length;
+    const numEl = document.getElementById('rev-num');
+    const labelEl = document.getElementById('rev-label');
+    if (numEl && labelEl) {
+      numEl.style.opacity = 0;
+      labelEl.style.opacity = 0;
+      setTimeout(() => {
+        numEl.innerHTML = revStates[revIndex].num;
+        labelEl.innerHTML = revStates[revIndex].label;
+        numEl.style.opacity = 1;
+        labelEl.style.opacity = 1;
+      }, 300);
+    }
+  }, 5500);
+
   // Slow, cinematic meetings-only aggregate metric ticker at top
   const aggStates = [
     { num: '251<sup>+</sup>', label: 'Meetings booked<br>IDPR (7 months)' },
@@ -987,7 +1011,7 @@ footer {
     }
   }, 3500);
 
-  // Toggle extra clients in All Clients grid
+  // Toggle extra clients in More Client Wins grid
   function toggleExtraClients() {
     const tiles = document.querySelectorAll('.extra-client-tile');
     const btn = document.getElementById('see-more-btn');
