@@ -153,15 +153,15 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
   flex-shrink: 0;
 }
 
-/* Aggregate (3-column commercial outcome strip) */
+/* Aggregate (4-column strip on desktop, 2x2 horizontal grid on mobile) */
 .aggregate {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border-bottom: 1px solid var(--rule);
 }
 
 .agg-item {
-  padding: 28px 24px;
+  padding: 28px 20px;
   border-right: 1px solid var(--rule);
   opacity: 0;
   animation: fadeUp 0.5s ease forwards;
@@ -172,6 +172,7 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
 .agg-item:nth-child(1) { animation-delay: 0.1s; }
 .agg-item:nth-child(2) { animation-delay: 0.2s; }
 .agg-item:nth-child(3) { animation-delay: 0.3s; }
+.agg-item:nth-child(4) { animation-delay: 0.4s; }
 
 .agg-num {
   font-family: var(--f-display);
@@ -205,7 +206,7 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 48px 0 28px;
+  padding: 44px 0 24px;
 }
 
 .section-num {
@@ -225,7 +226,7 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
 .section-rule { flex: 1; height: 1px; background: var(--rule); }
 
 /* Cases */
-.cases { display: flex; flex-direction: column; gap: 2px; margin-bottom: 2px; }
+.cases { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
 
 .case[data-brand="interdependence"] { --brand-c: #e83a2e; }
 .case[data-brand="lumion"]          { --brand-c: #00c9a7; }
@@ -253,14 +254,13 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
   display: grid;
   grid-template-columns: 280px 1fr auto;
   gap: 0;
-  border-bottom: 1px solid var(--rule);
 }
 
 .case-identity {
-  padding: 28px;
+  padding: 26px 28px;
   border-right: 1px solid var(--rule);
   position: relative;
-  padding-bottom: 74px;
+  padding-bottom: 72px;
 }
 
 .case-num {
@@ -309,7 +309,7 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
 /* Thumbnails container */
 .thumbnails-group {
   position: absolute;
-  bottom: 14px;
+  bottom: 16px;
   left: 28px;
   display: flex;
   gap: 8px;
@@ -357,16 +357,16 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
 .case-desc-wrap {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   padding: 0;
   border-right: 1px solid var(--rule);
 }
 
 .case-desc {
-  padding: 22px 28px;
-  font-size: 0.88rem;
+  padding: 24px 28px;
+  font-size: 0.89rem;
   color: var(--ink-2);
   line-height: 1.7;
-  flex: 1;
 }
 
 .rev-inline {
@@ -387,7 +387,7 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
 }
 
 .case-stat {
-  padding: 28px 28px;
+  padding: 26px 28px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -415,34 +415,6 @@ header { padding: 48px 0 0; border-bottom: 1px solid var(--rule); }
   margin-top: 4px;
   line-height: 1.4;
   transition: opacity 0.3s ease;
-}
-
-.case-bottom {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.case-detail {
-  padding: 18px 28px;
-  border-right: 1px solid var(--rule);
-}
-
-.case-detail:last-child { border-right: none; }
-
-.case-detail-label {
-  font-size: 0.63rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-3);
-  margin-bottom: 4px;
-}
-
-.case-detail-val {
-  font-size: 0.83rem;
-  color: var(--ink-2);
-  line-height: 1.5;
-  font-weight: 400;
 }
 
 /* Client grid */
@@ -638,19 +610,45 @@ footer {
 
 @media (max-width: 768px) {
   .wrap { padding: 0 20px; }
-  .header-inner { flex-direction: column; align-items: flex-start; }
+  header { padding-top: 32px; }
+  .header-inner { flex-direction: column; align-items: flex-start; padding-bottom: 24px; gap: 16px; }
   .header-right { text-align: left; }
-  .aggregate { grid-template-columns: 1fr; }
-  .agg-item { padding: 20px 0; border-right: none; border-bottom: 1px solid var(--rule); }
-  .agg-item:last-child { border-bottom: none; }
+
+  /* 2x2 horizontal stat grid on mobile */
+  .aggregate { grid-template-columns: repeat(2, 1fr); }
+  .agg-item { padding: 20px 14px; }
+  .agg-item:nth-child(odd) { padding-left: 0; }
+  .agg-item:nth-child(2) { border-right: none; padding-right: 0; }
+  .agg-item:nth-child(3) { border-top: 1px solid var(--rule); }
+  .agg-item:nth-child(4) { border-top: 1px solid var(--rule); border-right: none; padding-right: 0; }
+  .agg-num { font-size: 2.6rem; }
+
   .case-top { grid-template-columns: 1fr; }
-  .case-identity { border-right: none; border-bottom: 1px solid var(--rule); padding-bottom: 28px; }
-  .thumbnails-group { position: static; margin-top: 14px; }
-  .case-desc-wrap { border-right: none; border-bottom: 1px solid var(--rule); }
-  .case-stat { align-items: flex-start; }
-  .case-bottom { grid-template-columns: 1fr; }
-  .case-detail { border-right: none; border-bottom: 1px solid var(--rule); }
-  .case-detail:last-child { border-bottom: none; }
+  .case-identity {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .case-identity-main { flex: 1; min-width: 160px; }
+  .thumbnails-group { position: static; margin-top: 0; }
+  .case-desc-wrap { border-right: none; }
+  .case-desc { padding: 18px 22px; }
+  .case-stat {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    min-width: 0;
+  }
+  .case-stat-num { font-size: 2.3rem; }
+  .case-stat-label { text-align: right; margin-top: 0; }
+  .case-stat-label br { display: none; }
+
   footer { flex-direction: column; gap: 16px; align-items: flex-start; }
   .footer-right { text-align: left; }
 }
@@ -690,7 +688,7 @@ footer {
     </div>
   </header>
 
-  <!-- Top Aggregate Strip: Pipeline & Meetings Outcomes -->
+  <!-- Top Aggregate Strip: 4 Tiles (2x2 Horizontal Grid on Mobile) -->
   <div class="aggregate">
     <div class="agg-item">
       <div class="agg-num" id="rev-num">$400K<sup>+</sup></div>
@@ -703,6 +701,10 @@ footer {
     <div class="agg-item">
       <div class="agg-num">8<sup>+</sup></div>
       <div class="agg-label">Verticals<br>solved</div>
+    </div>
+    <div class="agg-item">
+      <div class="agg-num">10<sup>+</sup></div>
+      <div class="agg-label">Clients<br>managed</div>
     </div>
   </div>
 
@@ -718,11 +720,12 @@ footer {
     <div class="case" data-brand="interdependence" style="--brand-rgb:232,58,46">
       <div class="case-top">
         <div class="case-identity">
-          <div class="case-num">CASE 01</div>
-          <div class="case-client">INTERDEPENDENCE</div>
-          <span class="case-tag">Public Relations</span>
-          <a class="case-domain" href="https://interdependence.com" target="_blank">interdependence.com ↗</a>
-
+          <div class="case-identity-main">
+            <div class="case-num">CASE 01</div>
+            <div class="case-client">INTERDEPENDENCE</div>
+            <span class="case-tag">Public Relations</span>
+            <a class="case-domain" href="https://interdependence.com" target="_blank">interdependence.com ↗</a>
+          </div>
           <div class="thumbnails-group">
             <div class="case-screenshot" onclick="openLightbox('IDPR 7 months results.png')">
               <img src="IDPR 7 months results.png" alt="IDPR 7 Months" onerror="this.style.display='none'">
@@ -744,30 +747,18 @@ footer {
           <div class="case-stat-label" id="idpr-stat-label">Meetings<br>booked<br>in 7 months</div>
         </div>
       </div>
-      <div class="case-bottom">
-        <div class="case-detail">
-          <div class="case-detail-label">The bottleneck solved</div>
-          <div class="case-detail-val">Breaking through a credential-heavy PR market without sacrificing volume or reply quality</div>
-        </div>
-        <div class="case-detail">
-          <div class="case-detail-label">What I built</div>
-          <div class="case-detail-val">Segmented US TAM lists, outcome-led cold email sequences, and multi-campaign orchestration</div>
-        </div>
-        <div class="case-detail">
-          <div class="case-detail-label">Commercial impact</div>
-          <div class="case-detail-val">$1.5M+ estimated pipeline · 251 meetings in 7 months · 78 peak meetings in Oct 2026</div>
-        </div>
-      </div>
     </div>
 
     <!-- Case 02: Lumion -->
     <div class="case" data-brand="lumion" style="--brand-rgb:0,201,167">
       <div class="case-top">
         <div class="case-identity">
-          <div class="case-num">CASE 02</div>
-          <div class="case-client">LUMION</div>
-          <span class="case-tag">SaaS · Trade Schools</span>
-          <a class="case-domain" href="https://lumion.ai" target="_blank">lumion.ai ↗</a>
+          <div class="case-identity-main">
+            <div class="case-num">CASE 02</div>
+            <div class="case-client">LUMION</div>
+            <span class="case-tag">SaaS · Trade Schools</span>
+            <a class="case-domain" href="https://lumion.ai" target="_blank">lumion.ai ↗</a>
+          </div>
           <div class="thumbnails-group">
             <div class="case-screenshot" onclick="openLightbox('Lumion 7 months results.png')">
               <img src="Lumion 7 months results.png" alt="Lumion Stats" onerror="this.style.display='none'">
@@ -785,30 +776,18 @@ footer {
           <div class="case-stat-label">Meetings<br>booked<br>(7 months)</div>
         </div>
       </div>
-      <div class="case-bottom">
-        <div class="case-detail">
-          <div class="case-detail-label">The bottleneck solved</div>
-          <div class="case-detail-val">Trade school owners ignoring generic SaaS outreach and fragmented directory data</div>
-        </div>
-        <div class="case-detail">
-          <div class="case-detail-label">What I built</div>
-          <div class="case-detail-val">State regulatory directory scrapers, Clay school-level personalization, and 7 vertical sequences</div>
-        </div>
-        <div class="case-detail">
-          <div class="case-detail-label">Commercial impact</div>
-          <div class="case-detail-val">$400K+ estimated pipeline · 105 qualified demos across CDL, cosmetology, healthcare &amp; trades</div>
-        </div>
-      </div>
     </div>
 
     <!-- Case 03: ProductEvo -->
     <div class="case" data-brand="productevo" style="--brand-rgb:37,99,235">
       <div class="case-top">
         <div class="case-identity">
-          <div class="case-num">CASE 03</div>
-          <div class="case-client">PRODUCT<br>EVO</div>
-          <span class="case-tag">Manufacturing · Fractional</span>
-          <a class="case-domain" href="https://productevo.io" target="_blank">productevo.io ↗</a>
+          <div class="case-identity-main">
+            <div class="case-num">CASE 03</div>
+            <div class="case-client">PRODUCT<br>EVO</div>
+            <span class="case-tag">Manufacturing · Fractional</span>
+            <a class="case-domain" href="https://productevo.io" target="_blank">productevo.io ↗</a>
+          </div>
           <div class="thumbnails-group">
             <div class="case-screenshot" onclick="openLightbox('Product evo 60 days.png')">
               <img src="Product evo 60 days.png" alt="ProductEvo Stats" onerror="this.style.display='none'">
@@ -824,20 +803,6 @@ footer {
         <div class="case-stat" style="background:#1d4ed8">
           <div class="case-stat-num">26</div>
           <div class="case-stat-label">Meetings<br>booked<br>in 60 days</div>
-        </div>
-      </div>
-      <div class="case-bottom">
-        <div class="case-detail">
-          <div class="case-detail-label">The bottleneck solved</div>
-          <div class="case-detail-val">Founders resisting outside manufacturing vendors due to hiring overhead and trust friction</div>
-        </div>
-        <div class="case-detail">
-          <div class="case-detail-label">What I built</div>
-          <div class="case-detail-val">Growth-stage account filtering and fractional in-house team positioning sequences</div>
-        </div>
-        <div class="case-detail">
-          <div class="case-detail-label">Commercial impact</div>
-          <div class="case-detail-val">26 qualified founder &amp; owner meetings booked within the first 60 days</div>
         </div>
       </div>
     </div>
@@ -939,7 +904,7 @@ footer {
 </div>
 
 <script>
-  // Estimated pipeline rotation: Lumion ($400K+) first, then IDPR ($1.5M+)
+  // Estimated pipeline rotation: Lumion ($400K+) first, holding 11 seconds before switching to IDPR ($1.5M+)
   const revStates = [
     { num: '$400K<sup>+</sup>', label: 'Estimated pipeline<br>Lumion' },
     { num: '$1.5M<sup>+</sup>', label: 'Estimated pipeline<br>IDPR' }
@@ -960,7 +925,7 @@ footer {
         labelEl.style.opacity = 1;
       }, 300);
     }
-  }, 5500);
+  }, 11000);
 
   // Slow, cinematic meetings-only aggregate metric ticker at top
   const aggStates = [
